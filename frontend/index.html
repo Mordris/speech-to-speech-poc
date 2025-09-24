@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speech-to-Speech PoC</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font-family: sans-serif;
+        display: grid;
+        place-content: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f0f0;
+      }
+      #controls {
+        text-align: center;
+      }
+      #recordButton {
+        font-size: 1.5rem;
+        padding: 1rem 2rem;
+        cursor: pointer;
+      }
+      #transcript {
+        margin-top: 20px;
+        font-family: monospace;
+        white-space: pre-wrap;
+        background-color: #fff;
+        padding: 1rem;
+        border-radius: 5px;
+        min-height: 50px;
+      }
+      .language-select-container {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+      }
+      select {
+        font-size: 1rem;
+        padding: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="controls">
+      <h1>Real-time Speech Translation</h1>
+
+      <!-- NEW: Language Selection Dropdowns -->
+      <div class="language-select-container">
+        <div>
+          <label for="sourceLang">I am speaking:</label>
+          <select id="sourceLang">
+            <option value="en-US">English (US)</option>
+            <option value="tr-TR">Turkish</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="ja-JP">Japanese</option>
+          </select>
+        </div>
+        <div>
+          <label for="targetLang">Translate to:</label>
+          <select id="targetLang">
+            <option value="tr-TR">Turkish</option>
+            <option value="en-US">English (US)</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="ja-JP">Japanese</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="recordButton">Record</button>
+      <p><strong>Live Transcript:</strong></p>
+      <pre id="transcript"></pre>
+
+      <p><strong>Translation:</strong></p>
+      <pre id="translation"></pre>
+    </div>
+
+    <!-- This imports the socket.io client library -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <!-- This is our application's script -->
+    <script src="script.js"></script>
+  </body>
+</html>

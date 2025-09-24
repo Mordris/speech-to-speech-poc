@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    volumes:
+      # This mounts your local backend folder into the container.
+      # Changes you make to the code will be reflected instantly
+      # without needing to rebuild the image.
+      - ./backend:/app
+      # This prevents the local node_modules from overwriting the
+      # one installed inside the container.
+      - /app/node_modules
+      # Mount the secrets folder as read-only
+      - ./secrets:/secrets:ro
+    environment:
+      # This tells the Google Cloud libraries where to find the credentials file
+      # inside the container.
+      - GOOGLE_APPLICATION_CREDENTIALS=/secrets/google-credentials.json
